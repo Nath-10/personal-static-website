@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Position Demo</title>
+  <style>
+    body {
+      height: 2000px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* STATIC (default) */
+    .static-box {
+      background: lightgray;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* RELATIVE */
+    .relative-box {
+      position: relative;
+      top: 10px;
+      left: 20px;
+      background: lightblue;
+      padding: 10px;
+      margin-bottom: 40px;
+    }
+
+    /* ABSOLUTE */
+    .container {
+      position: relative;
+      height: 150px;
+      background: #eee;
+      margin-bottom: 40px;
+    }
+
+    .absolute-box {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: coral;
+      padding: 10px;
+    }
+
+    /* FIXED */
+    .fixed-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: black;
+      color: white;
+      padding: 10px;
+    }
+
+    /* STICKY */
+    .sticky-box {
+      position: sticky;
+      top: 0;
+      background: green;
+      color: white;
+      padding: 10px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>1️⃣ Static (default)</h2>
+  <div class="static-box">
+    I am STATIC (normal flow)
+  </div>
+
+  <h2>2️⃣ Relative</h2>
+  <div class="relative-box">
+    I am RELATIVE (moved from my original spot)
+  </div>
+
+  <h2>3️⃣ Absolute (inside relative parent)</h2>
+  <div class="container">
+    Parent (position: relative)
+    <div class="absolute-box">
+      I am ABSOLUTE
+    </div>
+  </div>
+
+  <h2>4️⃣ Sticky (scroll down)</h2>
+  <div class="sticky-box">
+    I am STICKY (stick to top)
+  </div>
+
+  <p>Scroll down to see the sticky effect...</p>
+
+  <h2>5️⃣ Fixed</h2>
+  <p>
+    Fixed box is at the bottom-right corner of your screen.
+  </p>
+
+  <div class="fixed-box">
+    I am FIXED
+  </div>
+
+</body>
+</html>

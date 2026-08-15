@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Share+Tech&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body,
+      html {
+        height: 100%;
+        font-family: "Share Tech", sans-serif;
+        overflow: hidden; /* prevent scroll during welcome */
+      }
+
+      /* Background animation using moving circles */
+      .background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #ff7e5f, #feb47b);
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.2;
+        animation: float 20s linear infinite;
+        background-color: #fff;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) translateX(0) scale(0.5);
+        }
+        50% {
+          transform: translateY(50vh) translateX(50vw) scale(1);
+        }
+        100% {
+          transform: translateY(-100vh) translateX(100vw) scale(0.5);
+        }
+      }
+
+      /* Welcome Section */
+      .welcome-section {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #fff;
+        padding: 20px;
+        opacity: 1;
+        transition: opacity 0.8s ease;
+        position: relative;
+      }
+
+      .fade-out {
+        opacity: 0;
+      }
+
+      .welcome-section h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .welcome-section p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin-bottom: 40px;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      .welcome-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #fff;
+        color: #ff7e5f;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 30px;
+        text-decoration: none;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .welcome-btn i {
+        font-size: 1.2rem;
+      }
+
+      .welcome-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (max-width: 600px) {
+        .welcome-section h1 {
+          font-size: 3rem;
+        }
+        .welcome-section p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background">
+      <!-- Add multiple circles for floating animation -->
+      <div
+        class="circle"
+        style="
+          width: 100px;
+          height: 100px;
+          top: 10%;
+          left: 20%;
+          animation-delay: 0s;
+        "
+      ></div>
+      <div
+        class="circle"
+        style="
+          width: 150px;
+          height: 150px;
+          top: 50%;
+          left: 70%;
+          animation-delay: 5s;
+        "
+      ></div>
+      <div
+        class="circle"
+        style="
+          width: 80px;
+          height: 80px;
+          top: 80%;
+          left: 40%;
+          animation-delay: 2s;
+        "
+      ></div>
+      <div
+        class="circle"
+        style="
+          width: 120px;
+          height: 120px;
+          top: 30%;
+          left: 80%;
+          animation-delay: 7s;
+        "
+      ></div>
+    </div>
+
+    <section class="welcome-section" id="welcome">
+      <h1>Welcome to NATTY</h1>
+      <p>Excellence starts here. Step inside.</p>
+      <a href="./main-page.html" class="welcome-btn" id="startBtn">
+        <span>Get Started</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
+    </section>
+
+    <script>
+      const btn = document.getElementById("startBtn");
+      const welcomeSection = document.getElementById("welcome");
+
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        welcomeSection.classList.add("fade-out");
+        setTimeout(() => {
+          window.location.href = btn.href;
+        }, 800);
+      });
+    </script>
+  </body>
+</html>

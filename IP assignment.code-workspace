@@ -1,0 +1,16 @@
+{
+  "folders": [
+	{
+		"path": "."
+	},
+	{
+		"path": "../Leul"
+	},
+	{
+		"path": "../shakiso"
+	}
+],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "IP assignment"
+  }
+}
